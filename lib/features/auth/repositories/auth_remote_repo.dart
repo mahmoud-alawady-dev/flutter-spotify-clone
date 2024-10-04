@@ -1,0 +1,67 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:fpdart/fpdart.dart';
+import 'package:http/http.dart' as http;
+import 'package:music_app/core/constants/server_const.dart';
+import 'package:music_app/core/failure/failure.dart';
+import 'package:music_app/features/auth/model/user_model.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'auth_remote_repo.g.dart';
+
+@riverpod
+AuthRemoteRepo authRemoteRepo(AuthRemoteRepoRef ref) {
+  return AuthRemoteRepo();
+}
+
+class AuthRemoteRepo {
+  Future<Either<AppFailure, UserModel>> signup({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final res = await http.post(
+        Uri.parse('${ServerConst.serverURL}/auth/signup'),
+        headers: {HttpHeaders.contentTypeHeader: 'application/json'},
+        body: jsonEncode({
+          'name': name,
+          'email': email,
+          'password': password,
+        }),
+      );
+      final resBodyMap = jsonDecode(res.body) as Map<String, dynamic>;
+
+      if (res.statusCode != 201) {
+        return Left(AppFailure(resBodyMap['detail']));
+      }
+      return Right(UserModel.fromMap(resBodyMap));
+    } catch (e) {
+      return Left(AppFailure(e.toString()));
+    }
+  }
+
+  Future<Either<AppFailure, UserModel>> login({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final res =
+          await http.post(Uri.parse('${ServerConst.serverURL}/auth/login'),
+              headers: {HttpHeaders.contentTypeHeader: 'application/json'},
+              body: jsonEncode({
+                'email': email,
+                'password': password,
+              }));
+
+      final resBodyMap = jsonDecode(res.body) as Map<String, dynamic>;
+
+      if (res.statusCode != 200) {
+        return Left(AppFailure(resBodyMap['detail']));
+      }
+      return Right(UserModel.fromMap(resBodyMap));
+    } catch (e) {
+      return Left(AppFailure(e.toString()));
+    }
+  }
+}
