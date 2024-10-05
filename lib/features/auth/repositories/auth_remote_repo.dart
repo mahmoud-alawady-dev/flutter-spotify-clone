@@ -35,7 +35,7 @@ class AuthRemoteRepo {
       if (res.statusCode != 201) {
         return Left(AppFailure(resBodyMap['detail']));
       }
-      return Right(UserModel.fromMap(resBodyMap));
+      return Right(UserModel.fromMap(user: resBodyMap));
     } catch (e) {
       return Left(AppFailure(e.toString()));
     }
@@ -59,7 +59,29 @@ class AuthRemoteRepo {
       if (res.statusCode != 200) {
         return Left(AppFailure(resBodyMap['detail']));
       }
-      return Right(UserModel.fromMap(resBodyMap));
+      return Right(UserModel.fromMap(
+          user: resBodyMap['user'], token: resBodyMap['token']));
+    } catch (e) {
+      return Left(AppFailure(e.toString()));
+    }
+  }
+
+  Future<Either<AppFailure, UserModel>> getUserData(String token) async {
+    try {
+      final res = await http.get(
+        Uri.parse('${ServerConst.serverURL}/auth/'),
+        headers: {
+          HttpHeaders.contentTypeHeader: 'application/json',
+          'x-auth-token': token
+        },
+      );
+
+      final resBodyMap = jsonDecode(res.body) as Map<String, dynamic>;
+
+      if (res.statusCode != 200) {
+        return Left(AppFailure(resBodyMap['detail']));
+      }
+      return Right(UserModel.fromMap(user: resBodyMap, token: token));
     } catch (e) {
       return Left(AppFailure(e.toString()));
     }

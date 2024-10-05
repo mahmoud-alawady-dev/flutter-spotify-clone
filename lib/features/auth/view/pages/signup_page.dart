@@ -31,7 +31,8 @@ class _SignupPageState extends ConsumerState<SignupPage> {
 
   @override
   Widget build(BuildContext context) {
-    final bool isLoading = ref.watch(authViewmodelProvider).isLoading;
+    final bool isLoading =
+        ref.watch(authViewmodelProvider.select((value) => value.isLoading));
     ref.listen(
       authViewmodelProvider,
       (_, next) {

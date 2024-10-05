@@ -6,6 +6,7 @@ import 'package:music_app/features/auth/view/pages/signup_page.dart';
 import 'package:music_app/features/auth/view/widgets/auth_gradient_button.dart';
 import 'package:music_app/features/auth/view/widgets/custom_field.dart';
 import 'package:music_app/features/auth/viewmodel/auth_viewmodel.dart';
+import 'package:music_app/features/home/view/pages/home_page.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -30,15 +31,16 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    final bool isLoading = ref.watch(authViewmodelProvider).isLoading;
+    final bool isLoading =
+        ref.watch(authViewmodelProvider.select((value) => value.isLoading));
     ref.listen(
       authViewmodelProvider,
       (_, next) {
         next.when(
             data: (data) {
               if (data != null) {
-                Navigator.of(context).pushReplacement(MaterialPageRoute(
-                    builder: (context) => LoginPage())); //TODO: home
+                Navigator.of(context).pushReplacement(
+                    MaterialPageRoute(builder: (context) => const HomePage()));
               }
             },
             error: (error, _) {
