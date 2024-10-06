@@ -4,7 +4,7 @@ import 'package:music_app/core/theme/app_pallete.dart';
 import 'package:music_app/core/utils.dart';
 import 'package:music_app/features/auth/view/pages/signup_page.dart';
 import 'package:music_app/features/auth/view/widgets/auth_gradient_button.dart';
-import 'package:music_app/features/auth/view/widgets/custom_field.dart';
+import 'package:music_app/core/widgets/custom_field.dart';
 import 'package:music_app/features/auth/viewmodel/auth_viewmodel.dart';
 import 'package:music_app/features/home/view/pages/home_page.dart';
 
@@ -55,50 +55,52 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         padding: const EdgeInsets.symmetric(horizontal: 15),
         child: Form(
           key: formKey,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text(
-                'Sign In.',
-                style: TextStyle(fontSize: 50, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 30),
-              CustomField(hint: 'Email', controller: emailController),
-              const SizedBox(height: 15),
-              CustomField(
-                  hint: 'Password',
-                  controller: passwordController,
-                  obsecureText: true),
-              const SizedBox(height: 20),
-              AuthGradientButton(
-                  isLoading: isLoading,
-                  text: 'Sign In',
-                  onPressed: () async {
-                    if (formKey.currentState!.validate()) {
-                      ref.read(authViewmodelProvider.notifier).loginUser(
-                          email: emailController.text,
-                          password: passwordController.text);
-                    }
-                  }),
-              const SizedBox(height: 20),
-              GestureDetector(
-                onTap: () => Navigator.of(context).pushReplacement(
-                    MaterialPageRoute(builder: (_) => const SignupPage())),
-                child: RichText(
-                  text: TextSpan(
-                    text: 'Don\'t have an account? ',
-                    style: Theme.of(context).textTheme.titleMedium,
-                    children: const [
-                      TextSpan(
-                          text: 'Sign Up',
-                          style: TextStyle(
-                              color: Pallete.gradient2,
-                              fontWeight: FontWeight.bold)),
-                    ],
-                  ),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Text(
+                  'Sign In.',
+                  style: TextStyle(fontSize: 50, fontWeight: FontWeight.bold),
                 ),
-              )
-            ],
+                const SizedBox(height: 30),
+                CustomField(hint: 'Email', controller: emailController),
+                const SizedBox(height: 15),
+                CustomField(
+                    hint: 'Password',
+                    controller: passwordController,
+                    obsecureText: true),
+                const SizedBox(height: 20),
+                AuthGradientButton(
+                    isLoading: isLoading,
+                    text: 'Sign In',
+                    onPressed: () async {
+                      if (formKey.currentState!.validate()) {
+                        ref.read(authViewmodelProvider.notifier).loginUser(
+                            email: emailController.text,
+                            password: passwordController.text);
+                      }
+                    }),
+                const SizedBox(height: 20),
+                GestureDetector(
+                  onTap: () => Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(builder: (_) => const SignupPage())),
+                  child: RichText(
+                    text: TextSpan(
+                      text: 'Don\'t have an account? ',
+                      style: Theme.of(context).textTheme.titleMedium,
+                      children: const [
+                        TextSpan(
+                            text: 'Sign Up',
+                            style: TextStyle(
+                                color: Pallete.gradient2,
+                                fontWeight: FontWeight.bold)),
+                      ],
+                    ),
+                  ),
+                )
+              ],
+            ),
           ),
         ),
       ),

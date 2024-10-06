@@ -4,7 +4,7 @@ import 'package:music_app/core/theme/app_pallete.dart';
 import 'package:music_app/core/utils.dart';
 import 'package:music_app/features/auth/view/pages/login_page.dart';
 import 'package:music_app/features/auth/view/widgets/auth_gradient_button.dart';
-import 'package:music_app/features/auth/view/widgets/custom_field.dart';
+import 'package:music_app/core/widgets/custom_field.dart';
 import 'package:music_app/features/auth/viewmodel/auth_viewmodel.dart';
 
 class SignupPage extends ConsumerStatefulWidget {
@@ -59,53 +59,55 @@ class _SignupPageState extends ConsumerState<SignupPage> {
         padding: const EdgeInsets.symmetric(horizontal: 15),
         child: Form(
           key: formKey,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text(
-                'Sign Up.',
-                style: TextStyle(fontSize: 50, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 30),
-              CustomField(hint: 'Name', controller: nameController),
-              const SizedBox(height: 15),
-              CustomField(hint: 'Email', controller: emailController),
-              const SizedBox(height: 15),
-              CustomField(
-                  hint: 'Password',
-                  controller: passwordController,
-                  obsecureText: true),
-              const SizedBox(height: 20),
-              AuthGradientButton(
-                  text: 'Sign Up',
-                  isLoading: isLoading,
-                  onPressed: () async {
-                    if (formKey.currentState!.validate()) {
-                      ref.read(authViewmodelProvider.notifier).signUpUser(
-                          name: nameController.text,
-                          email: emailController.text,
-                          password: passwordController.text);
-                    }
-                  }),
-              const SizedBox(height: 20),
-              GestureDetector(
-                onTap: () => Navigator.of(context).pushReplacement(
-                    MaterialPageRoute(builder: (_) => const LoginPage())),
-                child: RichText(
-                  text: TextSpan(
-                    text: 'Already have an account? ',
-                    style: Theme.of(context).textTheme.titleMedium,
-                    children: const [
-                      TextSpan(
-                          text: 'Sign in',
-                          style: TextStyle(
-                              color: Pallete.gradient2,
-                              fontWeight: FontWeight.bold)),
-                    ],
-                  ),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Text(
+                  'Sign Up.',
+                  style: TextStyle(fontSize: 50, fontWeight: FontWeight.bold),
                 ),
-              )
-            ],
+                const SizedBox(height: 30),
+                CustomField(hint: 'Name', controller: nameController),
+                const SizedBox(height: 15),
+                CustomField(hint: 'Email', controller: emailController),
+                const SizedBox(height: 15),
+                CustomField(
+                    hint: 'Password',
+                    controller: passwordController,
+                    obsecureText: true),
+                const SizedBox(height: 20),
+                AuthGradientButton(
+                    text: 'Sign Up',
+                    isLoading: isLoading,
+                    onPressed: () async {
+                      if (formKey.currentState!.validate()) {
+                        ref.read(authViewmodelProvider.notifier).signUpUser(
+                            name: nameController.text,
+                            email: emailController.text,
+                            password: passwordController.text);
+                      }
+                    }),
+                const SizedBox(height: 20),
+                GestureDetector(
+                  onTap: () => Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(builder: (_) => const LoginPage())),
+                  child: RichText(
+                    text: TextSpan(
+                      text: 'Already have an account? ',
+                      style: Theme.of(context).textTheme.titleMedium,
+                      children: const [
+                        TextSpan(
+                            text: 'Sign in',
+                            style: TextStyle(
+                                color: Pallete.gradient2,
+                                fontWeight: FontWeight.bold)),
+                      ],
+                    ),
+                  ),
+                )
+              ],
+            ),
           ),
         ),
       ),
