@@ -4,7 +4,7 @@ import 'package:music_app/core/providers/current_user_notifier.dart';
 import 'package:music_app/core/theme/app_theme.dart';
 import 'package:music_app/features/auth/view/pages/signup_page.dart';
 import 'package:music_app/features/auth/viewmodel/auth_viewmodel.dart';
-import 'package:music_app/features/home/view/pages/home_page.dart';
+import 'package:music_app/features/home/view/pages/upload_song_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,7 +32,7 @@ class MyApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       title: 'Spotify Clone',
       theme: AppTheme.darkThemeMode,
-      home: user == null ? const SignupPage() : const HomePage(),
+      home: user == null ? const SignupPage() : const UploadSongPage(),
     );
   }
 }
