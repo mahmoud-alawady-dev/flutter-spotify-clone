@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
@@ -37,4 +36,12 @@ Future<File?> pickImage() async {
     debugPrint('### ${e.toString()}');
     return null;
   }
+}
+
+String colorToHex(Color c) {
+  return '${c.red.toRadixString(16).padLeft(2, '0')}${c.green.toRadixString(16).padLeft(2, '0')}${c.blue.toRadixString(16).padLeft(2, '0')}';
+}
+
+Color hexToColor(String h) {
+  return Color(int.parse(h, radix: 16) + 0xFF000000);
 }
