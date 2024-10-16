@@ -26,8 +26,9 @@ class AuthLocalRepo {
   }
 
   String? getToken() {
-    debugPrint('token get');
-    return _prefs.getString(PrefsConst.tokenKey);
+    final token = _prefs.getString(PrefsConst.tokenKey);
+    debugPrint('token: $token');
+    return token;
   }
 
   void rmToken() {

@@ -1,5 +1,5 @@
 import 'package:music_app/core/providers/current_user_notifier.dart';
-import 'package:music_app/features/auth/model/user_model.dart';
+import 'package:music_app/core/models/user_model.dart';
 import 'package:music_app/features/auth/repositories/auth_local_repo.dart';
 import 'package:music_app/features/auth/repositories/auth_remote_repo.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';

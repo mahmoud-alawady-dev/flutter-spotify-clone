@@ -11,8 +11,20 @@ part 'home_viewmodel.g.dart';
 
 @riverpod
 Future<List<SongModel>> getAllSongs(GetAllSongsRef ref) async {
-  final token = ref.watch(currentUserNotifierProvider)!.token!;
-  final res = await ref.watch(homeRepoProvider).getAllSongs(token: token);
+  final token =
+      ref.watch(currentUserNotifierProvider.select((user) => user?.token));
+  final res = await ref.watch(homeRepoProvider).getAllSongs(token: token!);
+  return switch (res) {
+    Left(value: final l) => throw l.msg,
+    Right(value: final r) => r,
+  };
+}
+
+@riverpod
+Future<List<SongModel>> getFavSongs(GetFavSongsRef ref) async {
+  final token =
+      ref.watch(currentUserNotifierProvider.select((user) => user?.token));
+  final res = await ref.watch(homeRepoProvider).getFavSongs(token: token!);
   return switch (res) {
     Left(value: final l) => throw l.msg,
     Right(value: final r) => r,
@@ -58,5 +70,33 @@ class HomeViewmodel extends _$HomeViewmodel {
 
   List<SongModel> getRecentlyPlayedSongs() {
     return _homeLocalRepo.readSongs();
+  }
+
+  Future<void> favSong({
+    required String songId,
+  }) async {
+    state = AsyncValue.loading();
+    final token = ref.read(currentUserNotifierProvider)!.token!;
+    final res = await _homeRepo.favSong(token: token, songId: songId);
+
+    res.fold(
+      (l) => state = AsyncValue.error(l.msg, StackTrace.current),
+      (r) {
+        final oldUser = ref.read(currentUserNotifierProvider)!;
+
+        if (r) {
+          ref
+              .read(currentUserNotifierProvider.notifier)
+              .addUser(oldUser.addFavSong(songId));
+        } else {
+          ref
+              .read(currentUserNotifierProvider.notifier)
+              .addUser(oldUser.removeFavSong(songId));
+        }
+        ref.invalidate(getFavSongsProvider);
+        state = AsyncValue.data(
+            r ? 'added to favourites' : 'removed from favourites');
+      },
+    );
   }
 }

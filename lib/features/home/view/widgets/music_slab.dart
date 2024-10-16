@@ -2,9 +2,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:music_app/core/providers/current_song_notifier.dart';
+import 'package:music_app/core/providers/current_user_notifier.dart';
 import 'package:music_app/core/theme/app_pallete.dart';
 import 'package:music_app/core/utils.dart';
 import 'package:music_app/features/home/view/widgets/music_player.dart';
+import 'package:music_app/features/home/viewmodel/home_viewmodel.dart';
 
 class MusicSlab extends ConsumerWidget {
   const MusicSlab({super.key});
@@ -13,7 +15,9 @@ class MusicSlab extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final currentSong = ref.watch(currentSongNotifierProvider);
     final songNotifier = ref.read(currentSongNotifierProvider.notifier);
-
+    final userFavs = ref.watch(
+      currentUserNotifierProvider.select((user) => user?.favSongs),
+    );
     if (currentSong == null) {
       return const SizedBox.shrink();
     }
@@ -89,11 +93,20 @@ class MusicSlab extends ConsumerWidget {
 
                   // fav
                   IconButton(
-                      onPressed: () {},
-                      icon: const Icon(
-                        CupertinoIcons.heart,
-                        color: Pallete.whiteColor,
-                      )),
+                    onPressed: () {
+                      ref
+                          .read(homeViewmodelProvider.notifier)
+                          .favSong(songId: currentSong.id);
+                    },
+                    icon: Icon(
+                      (userFavs ?? [])
+                              .map((song) => song.songId)
+                              .contains(currentSong.id)
+                          ? CupertinoIcons.heart_fill
+                          : CupertinoIcons.heart,
+                      color: Pallete.whiteColor,
+                    ),
+                  ),
 
                   // play
                   IconButton(
