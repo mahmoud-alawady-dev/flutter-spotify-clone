@@ -6,7 +6,7 @@ part of 'home_viewmodel.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$getAllSongsHash() => r'adcac258c76c6ccaa146b57cfd030c27483fead9';
+String _$getAllSongsHash() => r'd30abc5a5722c3ba7f7a76d0ecb1d2287917fde8';
 
 /// See also [getAllSongs].
 @ProviderFor(getAllSongs)
@@ -20,7 +20,7 @@ final getAllSongsProvider = AutoDisposeFutureProvider<List<SongModel>>.internal(
 );
 
 typedef GetAllSongsRef = AutoDisposeFutureProviderRef<List<SongModel>>;
-String _$getFavSongsHash() => r'35b6fdfa2c5166b925b7454a363539aaec627041';
+String _$getFavSongsHash() => r'5f3e861c01eb7878c0a0da09b01c9ecf430a4137';
 
 /// See also [getFavSongs].
 @ProviderFor(getFavSongs)
@@ -34,7 +34,7 @@ final getFavSongsProvider = AutoDisposeFutureProvider<List<SongModel>>.internal(
 );
 
 typedef GetFavSongsRef = AutoDisposeFutureProviderRef<List<SongModel>>;
-String _$homeViewmodelHash() => r'a35248777b240d8f8bbd17813163b32e00478a96';
+String _$homeViewmodelHash() => r'0e199bf0507740dd940d5d1921c05179d235c0f9';
 
 /// See also [HomeViewmodel].
 @ProviderFor(HomeViewmodel)

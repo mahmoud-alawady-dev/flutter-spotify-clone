@@ -18,7 +18,7 @@ class UserModel {
   factory UserModel.fromMap(
       {required Map<String, dynamic> user, String? token}) {
     List<FavSongModel> favSongs = [];
-    for (var favSong in user['favourites']) {
+    for (var favSong in user['favourites'] ?? []) {
       favSongs.add(FavSongModel.fromMap(favSong));
     }
     return UserModel(

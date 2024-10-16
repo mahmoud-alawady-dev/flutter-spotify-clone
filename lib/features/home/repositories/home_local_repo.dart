@@ -1,4 +1,5 @@
 import 'package:hive/hive.dart';
+import 'package:music_app/core/constants/hive_const.dart';
 import 'package:music_app/features/home/models/song_model.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -10,7 +11,7 @@ HomeLocalRepo homeLocalRepo(HomeLocalRepoRef ref) {
 }
 
 class HomeLocalRepo {
-  final Box box = Hive.box();
+  final Box box = Hive.box(recentlyPlayedBox);
 
   void writeSong(SongModel song) {
     box.put(song.id, song.toMap());

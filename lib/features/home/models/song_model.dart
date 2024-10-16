@@ -15,7 +15,7 @@ class SongModel {
     required this.artist,
   });
 
-  factory SongModel.fromMap(Map<String, dynamic> map) {
+  factory SongModel.fromMap(Map map) {
     return SongModel(
         songUrl: map['song_url'],
         id: map['id'],
