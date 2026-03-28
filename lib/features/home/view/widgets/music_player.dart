@@ -79,10 +79,11 @@ class MusicPlayer extends ConsumerWidget {
                       flex: 2,
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
+                        textDirection: TextDirection.rtl,
                         children: [
                           // name
                           Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.end,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(
@@ -122,7 +123,7 @@ class MusicPlayer extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    // const SizedBox(height: 15),
+                    const SizedBox(height: 24),
 
                     // slider
                     SliderTheme(
@@ -208,88 +209,97 @@ class MusicPlayer extends ConsumerWidget {
                     Expanded(
                       flex: 3,
                       child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           // shuffle
-                          Padding(
-                            padding: const EdgeInsets.all(10),
-                            child: Image.asset(
-                              'assets/images/shuffle.png',
-                              color: Pallete.whiteColor,
-                              width: 18,
-                              height: 18,
-                            ),
-                          ),
+                          // Padding(
+                          //   padding: const EdgeInsets.all(10),
+                          //   child: Image.asset(
+                          //     'assets/images/shuffle.png',
+                          //     color: Pallete.whiteColor,
+                          //     width: 18,
+                          //     height: 18,
+                          //   ),
+                          // ),
 
                           // prev
                           Padding(
                             padding: const EdgeInsets.all(10),
-                            child: Image.asset(
-                              'assets/images/previous-song.png',
-                              color: Pallete.whiteColor,
-                              width: 18,
-                              height: 18,
+                            child: IconButton(
+                              onPressed: currentSongNotifier.previousSong,
+                              icon: Image.asset(
+                                'assets/images/previous-song.png',
+                                color: Pallete.whiteColor,
+                                width: 18,
+                                height: 18,
+                              ),
                             ),
                           ),
 
                           // play
-                          IconButton(
-                            onPressed: currentSongNotifier.playPause,
-                            icon: Icon(
-                              currentSong.isPlaying
-                                  ? CupertinoIcons.pause_circle_fill
-                                  : CupertinoIcons.play_circle_fill,
+                          Padding(
+                            padding: const EdgeInsets.all(4),
+                            child: IconButton(
+                              onPressed: currentSongNotifier.playPause,
+                              icon: Icon(
+                                currentSong.isPlaying
+                                    ? CupertinoIcons.pause_circle_fill
+                                    : CupertinoIcons.play_circle_fill,
+                              ),
+                              iconSize: 68,
+                              color: Pallete.whiteColor,
                             ),
-                            iconSize: 68,
-                            color: Pallete.whiteColor,
                           ),
 
                           // next
                           Padding(
                             padding: const EdgeInsets.all(10),
-                            child: Image.asset(
-                              'assets/images/next-song.png',
-                              color: Pallete.whiteColor,
-                              width: 18,
-                              height: 18,
+                            child: IconButton(
+                              onPressed: currentSongNotifier.nextSong,
+                              icon: Image.asset(
+                                'assets/images/next-song.png',
+                                color: Pallete.whiteColor,
+                                width: 18,
+                                height: 18,
+                              ),
                             ),
                           ),
 
                           // repeat
-                          Padding(
-                            padding: const EdgeInsets.all(10),
-                            child: Image.asset(
-                              'assets/images/repeat.png',
-                              color: Pallete.whiteColor,
-                              width: 18,
-                              height: 18,
-                            ),
-                          ),
+                          // Padding(
+                          //   padding: const EdgeInsets.all(10),
+                          //   child: Image.asset(
+                          //     'assets/images/repeat.png',
+                          //     color: Pallete.whiteColor,
+                          //     width: 18,
+                          //     height: 18,
+                          //   ),
+                          // ),
                         ],
                       ),
                     ),
                     // const SizedBox(height: 25),
 
                     // playlist and devices
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.all(10),
-                          child: Image.asset(
-                            'assets/images/connect-device.png',
-                            color: Pallete.whiteColor,
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(10),
-                          child: Image.asset(
-                            'assets/images/playlist.png',
-                            color: Pallete.whiteColor,
-                          ),
-                        ),
-                      ],
-                    ),
+                    // Row(
+                    //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    //   children: [
+                    //     Padding(
+                    //       padding: const EdgeInsets.all(10),
+                    //       child: Image.asset(
+                    //         'assets/images/connect-device.png',
+                    //         color: Pallete.whiteColor,
+                    //       ),
+                    //     ),
+                    //     Padding(
+                    //       padding: const EdgeInsets.all(10),
+                    //       child: Image.asset(
+                    //         'assets/images/playlist.png',
+                    //         color: Pallete.whiteColor,
+                    //       ),
+                    //     ),
+                    //   ],
+                    // ),
                   ],
                 ),
               )

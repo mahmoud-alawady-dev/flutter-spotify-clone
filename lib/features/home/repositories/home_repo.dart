@@ -68,7 +68,7 @@ class HomeRepo {
           'x-auth-token': token,
         },
       );
-      var resBodyMap = jsonDecode(res.body);
+      var resBodyMap = jsonDecode(utf8.decode(res.bodyBytes));
 
       if (res.statusCode != 200) {
         resBodyMap = resBodyMap as Map<String, dynamic>;
@@ -101,7 +101,7 @@ class HomeRepo {
         },
         body: jsonEncode({'song_id': songId}),
       );
-      var resBodyMap = jsonDecode(res.body);
+      var resBodyMap = jsonDecode(utf8.decode(res.bodyBytes));
 
       if (res.statusCode != 200) {
         resBodyMap = resBodyMap as Map<String, dynamic>;
@@ -127,7 +127,7 @@ class HomeRepo {
           'x-auth-token': token,
         },
       );
-      var resBodyMap = jsonDecode(res.body);
+      var resBodyMap = jsonDecode(utf8.decode(res.bodyBytes));
 
       if (res.statusCode != 200) {
         resBodyMap = resBodyMap as Map<String, dynamic>;

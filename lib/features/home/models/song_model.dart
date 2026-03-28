@@ -39,9 +39,15 @@ class SongModel {
 
 class SongStateModel extends SongModel {
   final bool isPlaying;
+  final List<SongModel>? playlist;
+  final int? currentIndex;
 
-  SongStateModel(SongModel song, {required this.isPlaying})
-      : super(
+  SongStateModel(
+    SongModel song, {
+    required this.isPlaying,
+    this.playlist,
+    this.currentIndex,
+  }) : super(
             songUrl: song.songUrl,
             id: song.id,
             songName: song.songName,
@@ -60,6 +66,17 @@ class SongStateModel extends SongModel {
         artist: artist,
       ),
       isPlaying: newState,
+      playlist: playlist,
+      currentIndex: currentIndex,
+    );
+  }
+
+  SongStateModel copyWithNewSong(SongModel song, int index) {
+    return SongStateModel(
+      song,
+      isPlaying: isPlaying,
+      playlist: playlist,
+      currentIndex: index,
     );
   }
 }

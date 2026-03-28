@@ -44,7 +44,7 @@ class LibraryPage extends ConsumerWidget {
                   onTap: () {
                     ref
                         .read(currentSongNotifierProvider.notifier)
-                        .updateSong(song);
+                        .updateSong(song, data);
                   },
                   leading: CircleAvatar(
                     backgroundImage: NetworkImage(song.thumbnailUrl),

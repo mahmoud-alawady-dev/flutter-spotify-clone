@@ -32,11 +32,13 @@ class AuthRemoteRepo {
       );
 
       if (res.statusCode != 201) {
-        final resBodyMap = jsonDecode(res.body) as Map<String, dynamic>;
+        final resBodyMap =
+            jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
         return Left(AppFailure(resBodyMap['detail']));
       }
 
-      return Right(UserModel.fromMap(user: jsonDecode(res.body)));
+      return Right(
+          UserModel.fromMap(user: jsonDecode(utf8.decode(res.bodyBytes))));
     } catch (e) {
       if (e is FormatException) {
         return Left(AppFailure('Invalid response from server: ${e.message}'));
@@ -59,11 +61,13 @@ class AuthRemoteRepo {
               }));
 
       if (res.statusCode != 200) {
-        final resBodyMap = jsonDecode(res.body) as Map<String, dynamic>;
+        final resBodyMap =
+            jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
         return Left(AppFailure(resBodyMap['detail']));
       }
 
-      final resBodyMap = jsonDecode(res.body) as Map<String, dynamic>;
+      final resBodyMap =
+          jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
       return Right(UserModel.fromMap(
           user: resBodyMap['user'], token: resBodyMap['token']));
     } catch (e) {
@@ -85,11 +89,13 @@ class AuthRemoteRepo {
       );
 
       if (res.statusCode != 200) {
-        final resBodyMap = jsonDecode(res.body) as Map<String, dynamic>;
+        final resBodyMap =
+            jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
         return Left(AppFailure(resBodyMap['detail']));
       }
 
-      final resBodyMap = jsonDecode(res.body) as Map<String, dynamic>;
+      final resBodyMap =
+          jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
       return Right(UserModel.fromMap(user: resBodyMap, token: token));
     } catch (e) {
       if (e is FormatException) {

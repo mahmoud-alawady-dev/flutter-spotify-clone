@@ -17,7 +17,7 @@ class CurrentSongNotifier extends _$CurrentSongNotifier {
     return null;
   }
 
-  void updateSong(SongModel song) async {
+  void updateSong(SongModel song, [List<SongModel>? playlist]) async {
     await _audioPlayer?.dispose();
 
     _audioPlayer = AudioPlayer();
@@ -35,8 +35,7 @@ class CurrentSongNotifier extends _$CurrentSongNotifier {
     _audioPlayer!.playerStateStream.listen(
       (event) {
         if (event.processingState == ProcessingState.completed) {
-          _audioPlayer!.seek(Duration(seconds: 0));
-          _audioPlayer!.pause();
+          nextSong();
         }
         if (event.playing) {
           state = state!.copyWithNewPlayState(true);
@@ -49,7 +48,40 @@ class CurrentSongNotifier extends _$CurrentSongNotifier {
     _homeLocalRepo.writeSong(song);
     _audioPlayer!.play();
 
-    state = SongStateModel(song, isPlaying: true);
+    final index = playlist?.indexWhere((s) => s.id == song.id);
+    state = SongStateModel(song,
+        isPlaying: true, playlist: playlist, currentIndex: index);
+  }
+
+  void nextSong() {
+    if (state == null ||
+        state!.playlist == null ||
+        state!.currentIndex == null) {
+      return;
+    }
+
+    final currentIndex = state!.currentIndex!;
+    if (currentIndex + 1 < state!.playlist!.length) {
+      updateSong(state!.playlist![currentIndex + 1], state!.playlist);
+    } else {
+      updateSong(state!.playlist![0], state!.playlist);
+    }
+  }
+
+  void previousSong() {
+    if (state == null ||
+        state!.playlist == null ||
+        state!.currentIndex == null) {
+      return;
+    }
+
+    final currentIndex = state!.currentIndex!;
+    if (currentIndex - 1 >= 0) {
+      updateSong(state!.playlist![currentIndex - 1], state!.playlist);
+    } else {
+      updateSong(
+          state!.playlist![state!.playlist!.length - 1], state!.playlist);
+    }
   }
 
   void playPause() {

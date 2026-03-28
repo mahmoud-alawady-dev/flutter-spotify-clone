@@ -41,11 +41,11 @@ class MusicSlab extends ConsumerWidget {
         children: [
           AnimatedContainer(
             duration: const Duration(milliseconds: 500),
-            height: 66,
+            height: 60,
             width: MediaQuery.of(context).size.width - 16,
             decoration: BoxDecoration(
               color: hexToColor(currentSong.hexCode),
-              borderRadius: BorderRadius.circular(4),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: Padding(
               padding: const EdgeInsets.all(8.0),
@@ -68,28 +68,33 @@ class MusicSlab extends ConsumerWidget {
                   const SizedBox(width: 8),
 
                   // name
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        currentSong.songName,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          currentSong.songName,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w800,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                      ),
-                      Text(
-                        currentSong.artist,
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                          color: Pallete.subtitleText,
+                        Text(
+                          currentSong.artist,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: Pallete.subtitleText,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                  Expanded(child: Container()),
 
                   // fav
                   IconButton(

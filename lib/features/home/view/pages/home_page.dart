@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:music_app/core/theme/app_pallete.dart';
@@ -34,23 +35,29 @@ class _HomePageState extends ConsumerState<HomePage> {
         onTap: (value) => setState(() => selectedIndex = value),
         items: [
           BottomNavigationBarItem(
-              icon: Image.asset(
-                selectedIndex == 0
-                    ? 'assets/images/home_filled.png'
-                    : 'assets/images/home_unfilled.png',
-                color: selectedIndex == 0
-                    ? Pallete.whiteColor
-                    : Pallete.inactiveBottomBarItemColor,
-              ),
-              label: 'Home'),
+            icon: Icon(
+              size: 20,
+              selectedIndex == 0
+                  ? CupertinoIcons.music_house_fill
+                  : CupertinoIcons.music_house,
+              color: selectedIndex == 0
+                  ? Pallete.whiteColor
+                  : Pallete.inactiveBottomBarItemColor,
+            ),
+            label: 'Home',
+          ),
           BottomNavigationBarItem(
-              icon: Image.asset(
-                'assets/images/library.png',
-                color: selectedIndex == 1
-                    ? Pallete.whiteColor
-                    : Pallete.inactiveBottomBarItemColor,
-              ),
-              label: 'Library '),
+            icon: Icon(
+              size: 20,
+              selectedIndex == 1
+                  ? CupertinoIcons.music_albums_fill
+                  : CupertinoIcons.music_albums,
+              color: selectedIndex == 1
+                  ? Pallete.whiteColor
+                  : Pallete.inactiveBottomBarItemColor,
+            ),
+            label: 'Library',
+          ),
         ],
       ),
     );

@@ -31,29 +31,32 @@ class SongsPage extends ConsumerWidget {
                 stops: const [0.0, 0.3],
               ),
             ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const SizedBox(height: 64),
-          _buildLabel('Recently Played'),
-          Expanded(
-            flex: 2,
-            child: GridView.builder(
-              padding: EdgeInsets.all(12),
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 64),
+            _buildLabel('Recently Played'),
+            GridView.builder(
+              padding: const EdgeInsets.all(12),
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
               gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                 maxCrossAxisExtent: 200,
                 childAspectRatio: 3,
                 crossAxisSpacing: 8,
                 mainAxisSpacing: 8,
               ),
-              itemCount: recentlyPlayedSongs.length,
+              itemCount: recentlyPlayedSongs.length > 6
+                  ? 6
+                  : recentlyPlayedSongs.length,
               itemBuilder: (_, index) {
                 final song = recentlyPlayedSongs[index];
                 return GestureDetector(
                   onTap: () {
                     ref
                         .read(currentSongNotifierProvider.notifier)
-                        .updateSong(song);
+                        .updateSong(song, recentlyPlayedSongs);
                   },
                   child: Container(
                     decoration: BoxDecoration(
@@ -96,40 +99,40 @@ class SongsPage extends ConsumerWidget {
                 );
               },
             ),
-          ),
-          const SizedBox(height: 40),
-          _buildLabel('Latest today'),
-          Expanded(
-            flex: 3,
-            child: ref.watch(getAllSongsProvider).when(
-                  data: (songs) {
-                    return ListView.builder(
-                      padding: EdgeInsets.all(12),
-                      scrollDirection: Axis.horizontal,
-                      itemCount: songs.length,
-                      itemBuilder: (_, index) {
-                        return SongCardWidget(
-                            song: songs[index],
-                            onTap: () {
-                              ref
-                                  .read(currentSongNotifierProvider.notifier)
-                                  .updateSong(songs[index]);
-                            });
-                      },
-                    );
-                  },
-                  error: (error, st) {
-                    return Center(
-                      child: Text(
-                        error.toString(),
-                      ),
-                    );
-                  },
-                  loading: () => const Loader(),
-                ),
-          ),
-          const SizedBox(height: 40),
-        ],
+            const SizedBox(height: 40),
+            _buildLabel('Latest today'),
+            SizedBox(
+              height: 260,
+              child: ref.watch(getAllSongsProvider).when(
+                    data: (songs) {
+                      return ListView.builder(
+                        padding: const EdgeInsets.all(12),
+                        scrollDirection: Axis.horizontal,
+                        itemCount: songs.length,
+                        itemBuilder: (_, index) {
+                          return SongCardWidget(
+                              song: songs[index],
+                              onTap: () {
+                                ref
+                                    .read(currentSongNotifierProvider.notifier)
+                                    .updateSong(songs[index], songs);
+                              });
+                        },
+                      );
+                    },
+                    error: (error, st) {
+                      return Center(
+                        child: Text(
+                          error.toString(),
+                        ),
+                      );
+                    },
+                    loading: () => const Loader(),
+                  ),
+            ),
+            const SizedBox(height: 120),
+          ],
+        ),
       ),
     );
   }

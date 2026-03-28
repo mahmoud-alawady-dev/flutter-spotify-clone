@@ -8,7 +8,26 @@ A high-performance, feature-rich music streaming application built with **Flutte
 
 ---
 
+## 📲 Download
+
+[![Download APK](https://img.shields.io/badge/Download-APK-blue?style=for-the-badge&logo=android)](assets/release/app-arm64-v8a-release.apk)
+
+---
+
+## Screenshots
+
+<p align="center">
+  <img src="assets/screenshots/1.jpg" width="30%" />
+  &nbsp;
+  <img src="assets/screenshots/2.jpg" width="30%" />
+  &nbsp;
+  <img src="assets/screenshots/3.jpg" width="30%" />
+</p>
+
+---
+
 ## 🚀 Key Features
+
 
 ### 🔐 Secure Authentication
 - **User Onboarding**: Fluid signup and login flows.
@@ -48,7 +67,7 @@ A high-performance, feature-rich music streaming application built with **Flutte
 
 ## 🏗 Architecture
 
-The project follows a **Feature-First Clean Architecture**, ensuring scalability and maintainability:
+The project follows a **Feature-First MVVM (Model-View-ViewModel) Architecture**, ensuring scalability and maintainability:
 
 - **`core/`**: Shared components, themes, constants, and global providers.
 - **`features/`**: Modularized features containing their own:
