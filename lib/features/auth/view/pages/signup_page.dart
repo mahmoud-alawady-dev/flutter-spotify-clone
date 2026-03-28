@@ -47,6 +47,7 @@ class _SignupPageState extends ConsumerState<SignupPage> {
               }
             },
             error: (error, _) {
+              print(error);
               showSnackBar(context, error.toString());
             },
             loading: () {});
